@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIC | Archivo restringido</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #050807;
+    color: #00ff80;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.panel {
+    width: 90%;
+    max-width: 440px;
+    border: 1px solid #087c48;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 25px #003d24;
+}
+
+h1 {
+    font-size: 23px;
+    letter-spacing: 4px;
+}
+
+p {
+    color: #8bba9f;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #080e0b;
+    border: 1px solid #087c48;
+    color: #00ff80;
+    margin: 15px 0;
+    font-family: monospace;
+    text-align: center;
+}
+
+button {
+    background: #063b24;
+    color: #00ff80;
+    border: 1px solid #00ff80;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-family: monospace;
+}
+
+button:hover {
+    background: #087c48;
+}
+
+#contenido {
+    display: none;
+}
+
+#error {
+    color: #ff4444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel" id="acceso">
+    <h1>CIC</h1>
+    <p>CRÍMENES INTERNACIONALES CONFIDENCIALES</p>
+    <hr>
+
+    <p>INTRODUZCA LA CLAVE DE AUTORIZACIÓN</p>
+
+    <input
+        type="password"
+        id="clave"
+        placeholder="CONTRASEÑA"
+    >
+
+    <button onclick="verificar()">ACCEDER</button>
+
+    <p id="error"></p>
+</div>
+
+<div class="panel" id="contenido">
+    <h1>ACCESO AUTORIZADO</h1>
+    <p>ARCHIVO FINAL ENCONTRADO</p>
+    <hr>
+
+    <p>Se ha recuperado un documento.</p>
+
+    <button onclick="descargar()">
+        DESCARGAR ARCHIVO
+    </button>
+</div>
+
+<script>
+function verificar() {
+    const clave = document.getElementById("clave").value;
+
+    if (clave === "17/12/2028") {
+        document.getElementById("acceso").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+    } else {
+        document.getElementById("error").textContent =
+            "CLAVE INCORRECTA. ACCESO DENEGADO.";
+    }
+}
+
+function descargar() {
+    const texto =
+        "QUE CHINGUE A SU MADRE EL AMERICA Y AQUI TERMINA ESTE ARG JEJE";
+
+    const archivo = new Blob(
+        [texto],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(archivo);
+    enlace.download = "ARCHIVO_FINAL.txt";
+    enlace.click();
+
+    URL.revokeObjectURL(enlace.href);
+}
+</script>
+
+</body>
+</html>
